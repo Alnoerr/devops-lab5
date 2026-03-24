@@ -33,19 +33,17 @@ def test_get_unexisted_user():
 def test_create_user_with_valid_email():
     '''Создание пользователя с уникальной почтой'''
     new_user = {
+        'id': 3,
         'name': 'Sidor Sidorov',
         'email': 's.s.sidorov@mail.com'
     }
     response = client.post("/api/v1/user", json=new_user)
     assert response.status_code == 201
-    assert response.json() == new_user
+    assert response.json() == new_user['id']
 
 def test_create_user_with_invalid_email():
     '''Создание пользователя с почтой, которую использует другой пользователь'''
-    new_user = {
-        'name': 'Ivan Ivanov',
-        'email': 'i.i.ivanov@mail.com'
-    }
+    new_user = users[0]
     response = client.post("/api/v1/user", json=new_user)
     assert response.status_code == 409
     assert response.json() == {"detail": "User with this email already exists"}
